@@ -4,10 +4,10 @@
 
 <p>
   <img src="artifacts/reference/h569-navigation.png" width="320" alt="H569 导航、推荐车道和红灯倒计时">
-  <img src="artifacts/reference/h569-junction-card.png" width="320" alt="H569 固件渲染的右转路口大卡示意">
+  <img src="artifacts/reference/h569-junction-card.png" width="320" alt="实机采集的右转大卡，显示 70 米和锦州大道">
 </p>
 
-两张图均由 H569 固件渲染，使用示例导航数据和自绘路口图。
+两张图均由 H569 固件渲染。左图使用示例数据，右图来自 K40 实机导航的右转大卡，保留原画面的 70 米距离。路名已替换为「锦州大道」。
 
 ## 首次安装
 
