@@ -1,0 +1,5 @@
+{"v":1,"session":"fixture","seq":1,"ctx":"idle","nav":null,"lights":[],"theme":"day","alerts":[]}
+{"v":1,"session":"fixture","seq":2,"ctx":"nav","nav":{"turn":"right","next":350,"road":"学府大道","spd":62,"lim":80,"remain":83000,"time":4320},"lights":[],"theme":"day","alerts":[]}
+{"v":1,"session":"fixture","seq":3,"ctx":"nav","nav":{"turn":"right","next":250,"road":"学府大道","spd":0,"lim":80,"remain":82900,"time":4310},"lights":[{"dir":"left","color":"red","sec":28,"ageMs":0},{"dir":"straight","color":"green","sec":null,"ageMs":0},{"dir":"right","color":"red","sec":9,"ageMs":0}],"theme":"day","alerts":[]}
+{"v":1,"session":"fixture","seq":4,"ctx":"nav","nav":{"turn":"right","next":250,"road":"学府大道","spd":0,"lim":80,"remain":82900,"time":4310},"lights":[{"dir":"route","color":"red","sec":25,"ageMs":3000}],"theme":"night","alerts":[]}
+{"v":1,"session":"fixture","seq":5,"ctx":"idle","nav":null,"lights":[],"theme":"night","alerts":[]}

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="amap_notification_probe_label">高德导航通知探针（Debug）</string>
+</resources>

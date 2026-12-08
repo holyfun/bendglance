@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MotoNav UnifiedState V1",
+  "type": "object",
+  "required": ["v", "session", "seq", "ctx", "lights", "theme"],
+  "properties": {
+    "v": {"const": 1},
+    "session": {"type": "string", "minLength": 1, "maxLength": 64},
+    "seq": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+    "ctx": {"enum": ["idle", "nav", "cruise"]},
+    "theme": {"enum": ["day", "night"]},
+    "alerts": {"type": "array", "maxItems": 0},
+    "nav": {
+      "type": ["object", "null"],
+      "properties": {
+        "turn": {"enum": ["unknown", "left", "right", "straight", "uturn", "slight_left", "slight_right", "arrive", "sharp_left", "sharp_right", "keep_left", "keep_right", "roundabout"]},
+        "iconHint": {"type": "string", "description": "Optional structured NAV glyph. Base turn unknown: waypoint, service_area, toll_gate, tunnel, uturn_right, route_exit. Base turn roundabout: roundabout_enter, roundabout_exit. Base turn straight: follow."},
+        "road": {"type": ["string", "null"], "maxLength": 96},
+        "next": {"$ref": "#/$defs/meters"},
+        "remain": {"$ref": "#/$defs/meters"},
+        "spd": {"$ref": "#/$defs/speed"},
+        "lim": {"$ref": "#/$defs/speed"},
+        "time": {"type": ["integer", "null"], "minimum": 0, "maximum": 604800}
+      }
+    },
+    "guide": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "source",
+        "lights",
+        "lanes"
+      ],
+      "properties": {
+        "source": {
+          "const": "amap_link"
+        },
+        "lights": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "dir",
+              "color",
+              "ageMs"
+            ],
+            "properties": {
+              "dir": {
+                "enum": [
+                  "route",
+                  "left",
+                  "straight",
+                  "right",
+                  "uturn",
+                  "unknown"
+                ]
+              },
+              "color": {
+                "enum": [
+                  "red",
+                  "yellow",
+                  "green",
+                  "unknown"
+                ]
+              },
+              "sec": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 3600
+              },
+              "ageMs": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              }
+            }
+          }
+        },
+        "signal": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "showType": {
+              "enum": [
+                1,
+                2
+              ]
+            },
+            "status": {
+              "enum": [
+                2,
+                3,
+                4,
+                5,
+                8
+              ]
+            },
+            "mainAction": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        },
+        "lanes": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "count",
+            "back",
+            "front",
+            "optimal",
+            "ageMs"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "back": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "front": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "optimal": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "ageMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            }
+          }
+        }
+      }
+    },
+    "lights": {
+      "type": "array", "maxItems": 6,
+      "items": {
+        "type": "object", "required": ["dir", "color", "ageMs"],
+        "properties": {
+          "dir": {"enum": ["route", "left", "straight", "right", "uturn", "unknown"]},
+          "color": {"enum": ["red", "yellow", "green", "unknown"]},
+          "sec": {"type": ["integer", "null"], "minimum": 0, "maximum": 3600},
+          "ageMs": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+        }
+      }
+    }
+  },
+  "if": {"required": ["guide"], "properties": {"guide": {"type": "object"}}},
+  "then": {"properties": {"ctx": {"enum": ["idle", "nav"]}, "lights": {"maxItems": 0}}},
+  "$defs": {
+    "meters": {"type": ["integer", "null"], "minimum": 0, "maximum": 100000000},
+    "speed": {"type": ["integer", "null"], "minimum": 0, "maximum": 400}
+  }
+}

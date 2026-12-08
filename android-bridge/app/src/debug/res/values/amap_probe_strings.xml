@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="amap_probe_label">高德手机版树探针（Debug）</string>
+    <string name="amap_probe_description">仅用于停车时验证高德手机版导航 HUD 的可访问节点。只记录 com.autonavi.minimap 的原始树和事件，不控制手机操作，不输出导航数据。可随时关闭。</string>
+</resources>

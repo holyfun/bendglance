@@ -1,0 +1,23 @@
+# Local configuration, keys and generated output
+.DS_Store
+.idea/
+.vscode/
+.gradle/
+.kotlin/
+.pio/
+build/
+__pycache__/
+local.properties
+work/
+.env
+.env.*
+*.key
+*.pem
+*.jks
+*.keystore
+*.apk
+*.aab
+*.bin
+*.elf
+*.log
+*.zip
